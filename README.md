@@ -1,68 +1,84 @@
 <div align="center">
 
-<a href="https://pi0trdotsys.github.io/apple-watch-3d-prints/"><img src="img/hero.png" alt="AW44: brelok i obudowa iPod dla Apple Watch 44 mm" width="100%"></a>
-
-# AW44
-
-**druk 3D dla Apple Watch 44 mm** &nbsp;·&nbsp; Series 4 · 5 · 6 · SE
-
-[**▶ interaktywny podgląd 3D**](https://pi0trdotsys.github.io/apple-watch-3d-prints/) &nbsp;·&nbsp; [`01` brelok](brelok/) &nbsp;·&nbsp; [`02` ipod](ipod/)
-
-<sub>STL &nbsp;·&nbsp; parametryczne &nbsp;·&nbsp; Python + manifold3d &nbsp;·&nbsp; FDM</sub>
+<a href="https://pi0trdotsys.github.io/apple-watch-3d-prints/"><img src="img/hero.png" alt="AW44: keychain and iPod-style case for Apple Watch 44 mm" width="100%"></a>
 
 </div>
 
-<br>
+# AW44 (apple-watch-3d-prints)
 
-Dwa parametryczne modele, które dają staremu Apple Watchowi nowe zadanie.
-W obu tył zostaje odsłonięty, więc krążek ładowarki przyczepia się **bez wyjmowania zegarka**.
+**3D-printable models for Apple Watch 44 mm — charging keychain and more · Modele 3D do druku dla Apple Watch 44 mm — brelok z ładowaniem i nie tylko**
+
+🇬🇧 English · [🇵🇱 Polski](README.pl.md)
+
+[![CI](https://github.com/pi0trdotsys/apple-watch-3d-prints/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/apple-watch-3d-prints/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/pi0trdotsys/apple-watch-3d-prints)](LICENSE)
+
+**3D printing for Apple Watch 44 mm** · Series 4 · 5 · 6 · SE
+
+[**▶ Interactive 3D preview**](https://pi0trdotsys.github.io/apple-watch-3d-prints/) · [`01` keychain](brelok/) · [`02` ipod](ipod/)
+
+STL · parametric · Python + manifold3d · FDM
+
+Two parametric models that give an old Apple Watch a new job. In both, the back stays exposed, so the charger puck attaches **without taking the watch out**.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-<a href="brelok/"><img src="brelok/img/01_przod.png" alt="01 brelok"></a>
+<a href="brelok/"><img src="brelok/img/01_przod.png" alt="01 keychain"></a>
 
-**`01` / brelok** &nbsp; ramka z oczkiem na klucze
+**`01` / keychain** &nbsp; frame with a key ring loop
 
 | | |
 |---|---|
-| wymiary | 41,9 × 58,4 × 10,6 mm |
-| materiał | TPU 95A |
-| części | 1 |
-| masa | ≈ 4 g |
+| dimensions | 41.9 × 58.4 × 10.6 mm |
+| material | TPU 95A |
+| parts | 1 |
+| weight | ≈ 4 g |
 
 </td>
 <td width="50%" valign="top">
 
 <a href="ipod/"><img src="ipod/img/01_przod.png" alt="02 ipod"></a>
 
-**`02` / ipod** &nbsp; obudowa w proporcjach iPoda classic
+**`02` / ipod** &nbsp; case in iPod classic proportions
 
 | | |
 |---|---|
-| wymiary | 61,8 × 103,5 × 11 mm |
-| materiał | PLA / PETG + TPU |
-| części | 5 + przedłużka koronki |
-| masa | ≈ 40–45 g |
+| dimensions | 61.8 × 103.5 × 11 mm |
+| material | PLA / PETG + TPU |
+| parts | 5 + crown extender |
+| weight | ≈ 40–45 g |
 
 </td>
 </tr>
 </table>
 
-## podgląd 3D
+## 3D preview
 
-[![interaktywny podgląd 3D](img/podglad_interaktywny.png)](https://pi0trdotsys.github.io/apple-watch-3d-prints/)
+[![Interactive 3D preview](img/podglad_interaktywny.png)](https://pi0trdotsys.github.io/apple-watch-3d-prints/)
 
-| gdzie | jak |
+| where | how |
 |---|---|
-| w przeglądarce | [pi0trdotsys.github.io/apple-watch-3d-prints](https://pi0trdotsys.github.io/apple-watch-3d-prints/): obrót, zegarek, ładowarka, wymiary, przekrój, rozkładanie na części |
-| lokalnie | otwórz `docs/index.html` (wystarczy dwuklik; three.js ładuje się z internetu) |
-| na GitHubie | kliknij dowolny plik `.stl`, a GitHub pokaże go w 3D |
+| in the browser | [pi0trdotsys.github.io/apple-watch-3d-prints](https://pi0trdotsys.github.io/apple-watch-3d-prints/): rotation, watch, charger, dimensions, cross-section, exploded view |
+| locally | open `docs/index.html` (a double-click is enough; three.js loads from the internet) |
+| on GitHub | click any `.stl` file and GitHub shows it in 3D |
 
-Stan widoku zapisuje się w adresie, np. [`#model=ipod&rozloz=1&ladowarka=1`](https://pi0trdotsys.github.io/apple-watch-3d-prints/#model=ipod&rozloz=1&ladowarka=1).
+The view state is stored in the address, e.g. [`#model=ipod&rozloz=1&ladowarka=1`](https://pi0trdotsys.github.io/apple-watch-3d-prints/#model=ipod&rozloz=1&ladowarka=1).
 
-## start
+## Features
+
+- Two parametric models generated from Python: a keychain frame (TPU and PETG STL versions) and an iPod-classic-style case (5 parts, 5 crown-extender sizes, a test piece)
+- Charger puck attaches without removing the watch
+- Every model checks collisions against the watch and charger models (results in `raport.json`)
+- Interactive 3D preview (GitHub Pages) with watch, charger, dimensions, cross-section and exploded view
+
+## Tech stack
+
+- Python with `manifold3d`, `trimesh`, `numpy`, `scipy`, `matplotlib` (see `requirements.txt`)
+- STL output for FDM printing; three.js preview in `docs/`
+
+## Getting started
 
 ```bash
 pip install -r requirements.txt
@@ -70,34 +86,42 @@ python brelok/generuj_brelok.py
 python ipod/generuj_ipod.py
 ```
 
-Każdy generator zapisuje:
-- `stl/`: części ułożone do druku,
-- `raport.json`: wymiary, masę i kontrolę kolizji,
-- `docs/dane_*.js`: dane podglądu 3D.
+Each generator writes:
+- `stl/`: parts laid out for printing,
+- `raport.json`: dimensions, weight and collision check,
+- `docs/dane_*.js`: data for the 3D preview.
 
-## struktura
+### Structure
 
 ```
 apple-watch-3d-prints/
-├── brelok/              01 · ramka-brelok
-│   ├── stl/             wersje TPU i PETG
-│   ├── img/             wizualizacje i przekroje
+├── brelok/              01 · keychain frame
+│   ├── stl/             TPU and PETG versions
+│   ├── img/             renders and cross-sections
 │   └── generuj_brelok.py
-├── ipod/                02 · obudowa iPod
-│   ├── stl/             5 części, 5 rozmiarów przedłużki, element testowy
+├── ipod/                02 · iPod case
+│   ├── stl/             5 parts, 5 extender sizes, test piece
 │   ├── img/
 │   └── generuj_ipod.py
-├── docs/                interaktywny podgląd 3D (GitHub Pages)
-├── img/                 grafiki README
+├── docs/                interactive 3D preview (GitHub Pages)
+├── img/                 README graphics
 └── requirements.txt
 ```
 
-## dokładność
+### Accuracy
 
-Apple podaje tylko obrys koperty: **44 × 38 × 10,7 mm**. Profil boku, promień narożników, wypukłość czujnika i położenie koronki to szacunki. Są zapisane na górze generatorów i można je poprawić.
+Apple only publishes the outline of the case: **44 × 38 × 10.7 mm**. The side profile, corner radius, sensor bulge and crown position are estimates. They are stored at the top of the generators and can be corrected.
 
-Każdy model sprawdza kolizje z modelem zegarka i ładowarki (wyniki w `raport.json`). Prawdziwy zegarek może się jednak różnić o dziesiąte części milimetra, dlatego zacznij od wydruku testowego. Szczegóły są w README modelu.
+Each model checks collisions with the watch and charger models (results in `raport.json`). A real watch may still differ by tenths of a millimetre, so start with a test print. Details are in each model's README.
 
-## uwagi
+### Notes
 
-Apple Watch i iPod są znakami towarowymi Apple Inc. To niezależny projekt, bez logo i oznaczeń Apple.
+Apple Watch and iPod are trademarks of Apple Inc. This is an independent project, without Apple logos or marks.
+
+## Project status
+
+Active
+
+## License
+
+MIT — see [LICENSE](LICENSE)

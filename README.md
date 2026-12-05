@@ -6,7 +6,7 @@
 
 # AW44 (apple-watch-3d-prints)
 
-**3D-printable models for Apple Watch 44 mm — charging keychain and more · Modele 3D do druku dla Apple Watch 44 mm — brelok z ładowaniem i nie tylko**
+**3D-printable models for Apple Watch 44 mm - charging keychain and more · Modele 3D do druku dla Apple Watch 44 mm - brelok z ładowaniem i nie tylko**
 
 🇬🇧 English · [🇵🇱 Polski](README.pl.md)
 
@@ -124,4 +124,4 @@ Active
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT - see [LICENSE](LICENSE)

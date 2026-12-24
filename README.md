@@ -19,14 +19,14 @@ Two models that give an old Apple Watch a new job: it can hang on your keys or b
 
 ## Screenshots
 
-[![Keychain frame and iPod-style case next to each other, with their dimensions](img/hero.png)](https://pi0trdotsys.github.io/apple-watch-3d-prints/)
+[![Keychain frame and iPod-style case next to each other, with their dimensions](img/en/hero.png)](https://pi0trdotsys.github.io/apple-watch-3d-prints/)
 
 | Charging from the back | Case taken apart |
 |:---:|:---:|
-| <img src="brelok/img/02_tyl_ladowanie.png" width="410" alt="Back of the keychain frame with the round charger attached to the watch"> | <img src="ipod/img/03_rozlozony.png" width="410" alt="Exploded view of the iPod-style case: body, wheel, crown extender, knob, button and back cover"> |
+| <img src="img/en/charging-from-the-back.png" width="410" alt="Back of the keychain frame with the round charger attached to the watch"> | <img src="img/en/taken-apart.png" width="410" alt="Exploded view of the iPod-style case: body, wheel, crown extender, knob, button and back cover"> |
 | The charger sticks to the watch inside the frame | The parts of the iPod-style case in order of assembly |
 
-These are renders of the models, not photos. The labels in them are in Polish.
+These are renders of the models, not photos.
 
 ## Features
 
@@ -67,11 +67,11 @@ The assembly steps and more details are in the folder of each model (in Polish).
 
 ### See it in 3D
 
-<a href="https://pi0trdotsys.github.io/apple-watch-3d-prints/"><img src="img/podglad_interaktywny.png" width="640" alt="The 3D preview page with the iPod-style case, a panel with its data and buttons that change the view"></a>
+<a href="https://pi0trdotsys.github.io/apple-watch-3d-prints/"><img src="img/en/3d-preview.png" width="640" alt="The 3D preview page with the iPod-style case, a panel with its data and buttons that change the view"></a>
 
 | Where | How |
 |---|---|
-| In the browser | open [the 3D preview](https://pi0trdotsys.github.io/apple-watch-3d-prints/) (in Polish) |
+| In the browser | open [the 3D preview](https://pi0trdotsys.github.io/apple-watch-3d-prints/); it is in Polish or English, like the browser, and a button at the top switches it |
 | On your computer | double-click `docs/index.html`; the three.js library loads from the internet |
 | On GitHub | click any `.stl` file and GitHub shows it in 3D |
 

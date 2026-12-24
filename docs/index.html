@@ -74,19 +74,20 @@
 <div id="scena"></div>
 <svg id="wymiary" xmlns="http://www.w3.org/2000/svg"></svg>
 <header id="gora" class="ui">
-  <div class="marka"><b>AW44</b>druk 3D <i>·</i> Apple Watch 44 mm</div>
+  <div class="marka"><b>AW44</b><span data-en="3D print">druk 3D</span> <i>·</i> Apple Watch 44 mm</div>
   <nav id="modele">
-    <button data-model="brelok"><span class="nr">01</span>brelok</button>
+    <button data-model="brelok"><span class="nr">01</span><span data-en="keychain">brelok</span></button>
     <button data-model="ipod"><span class="nr">02</span>ipod</button>
     <a class="btn" id="repo" target="_blank" rel="noopener">repo ↗</a>
+    <button id="jezyk" type="button"></button>
   </nav>
 </header>
 <section id="karta" class="ui"></section>
 <div id="sterowanie" class="ui">
   <div class="grupa" id="przelaczniki"></div>
-  <div class="grupa" id="kamery"><span class="etyk">widok</span></div>
+  <div class="grupa" id="kamery"><span class="etyk" data-en="view">widok</span></div>
 </div>
-<div id="podpowiedz" class="ui">przeciągnij — obrót · scroll — zoom · prawy przycisk — przesunięcie</div>
+<div id="podpowiedz" class="ui" data-en="drag — rotate · scroll — zoom · right button — move">przeciągnij — obrót · scroll — zoom · prawy przycisk — przesunięcie</div>
 <div id="etykieta"></div>
 <div id="blad"></div>
 
@@ -97,11 +98,29 @@
 <script src="dane_ipod.js"></script>
 <script>
 const REPO = 'https://github.com/pi0trdotsys/apple-watch-3d-prints';
-const fmt = v => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',').replace(',0', '');
+// Język: wybrany przyciskiem, inaczej polski w polskiej przeglądarce i angielski w każdej innej (#lang=pl|en wygrywa, np. do zrzutów)
+const zapisany = (() => { try { return localStorage.getItem('aw44-lang'); } catch { return null; } })();
+const zAdresu = new URLSearchParams(location.hash.slice(1)).get('lang');
+const LANG = [zAdresu, zapisany].find(l => l === 'pl' || l === 'en') || (/^pl\b/i.test(navigator.language || '') ? 'pl' : 'en');
+const tr = (pl, en) => LANG === 'pl' ? pl : en;
+document.documentElement.lang = LANG;
+document.title = tr('AW44 · druk 3D dla Apple Watch', 'AW44 · 3D prints for the Apple Watch');
+if (LANG === 'en') document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset.en; });
+const przelacz = document.getElementById('jezyk');
+przelacz.textContent = tr('EN', 'PL');
+przelacz.title = przelacz.ariaLabel = tr('Switch to English', 'Przełącz na polski');
+przelacz.onclick = () => {
+  try { localStorage.setItem('aw44-lang', tr('en', 'pl')); } catch { /* bez pamięci przeglądarki język wraca do domyślnego */ }
+  const h = new URLSearchParams(location.hash.slice(1)); h.delete('lang');
+  history.replaceState(null, '', '#' + h); location.reload();
+};
+
+const fmt = v => { const s = (Math.round(v * 10) / 10).toFixed(1).replace('.0', ''); return LANG === 'pl' ? s.replace('.', ',') : s; };
 const KONFIG = {
   brelok: {
-    kod: '01', skrot: 'brelok', nazwa: 'Brelok z ładowaniem',
-    opis: 'Ramka z oczkiem na klucze. Tył zostaje otwarty, więc krążek ładowarki przyczepia się bez wyjmowania zegarka.',
+    kod: '01', skrot: tr('brelok', 'keychain'), nazwa: tr('Brelok z ładowaniem', 'Charging keychain'),
+    opis: tr('Ramka z oczkiem na klucze. Tył zostaje otwarty, więc krążek ładowarki przyczepia się bez wyjmowania zegarka.',
+             'A frame with a loop for your keys. The back stays open, so the charger attaches without taking the watch out.'),
     cel: [0, -1, 5.5], podloga: -45,
     kamery: { iso: [132, 78, 168], przod: [0, -1, 235], tyl: [0, -1, -225], bok: [235, -1, 5.5], tyl34: [-132, 70, -168] },
     czesci: {
@@ -114,19 +133,20 @@ const KONFIG = {
     spec(r, s) {
       const v = r[s.wariant], w = v['wymiary [mm]'];
       return [
-        ['wymiary', `${fmt(w[0])} × ${fmt(w[1])} × ${fmt(w[2])} mm`],
-        ['masa', `≈ ${fmt(v['waga [g]'])} g`],
-        ['materiał', s.wariant === 'TPU' ? 'TPU 95A · elastyczny' : 'PETG · sztywny (test)'],
-        ['ładowanie', 'otwarty tył · krążek Ø 27,7 mm'],
-        ['dostęp', 'ekran · koronka · przycisk · głośnik'],
-        ['kontrola', `0 kolizji · luz do ładowarki ${fmt(v['min. odstep od ladowarki [mm]'])} mm`],
+        [tr('wymiary', 'size'), `${fmt(w[0])} × ${fmt(w[1])} × ${fmt(w[2])} mm`],
+        [tr('masa', 'weight'), `≈ ${fmt(v['waga [g]'])} g`],
+        [tr('materiał', 'material'), s.wariant === 'TPU' ? tr('TPU 95A · elastyczny', 'TPU 95A · flexible') : tr('PETG · sztywny (test)', 'PETG · rigid (test)')],
+        [tr('ładowanie', 'charging'), tr('otwarty tył · krążek Ø 27,7 mm', 'open back · Ø 27.7 mm charger')],
+        [tr('dostęp', 'access'), tr('ekran · koronka · przycisk · głośnik', 'screen · crown · button · speaker')],
+        [tr('kontrola', 'check'), `${tr('0 kolizji · luz do ładowarki', '0 collisions · charger gap')} ${fmt(v['min. odstep od ladowarki [mm]'])} mm`],
       ];
     },
-    linia(r, s) { const w = r[s.wariant]['wymiary [mm]']; return `${fmt(w[0])} × ${fmt(w[1])} × ${fmt(w[2])} mm · ${s.wariant === 'TPU' ? 'TPU 95A' : 'PETG'} · 1 część`; },
+    linia(r, s) { const w = r[s.wariant]['wymiary [mm]']; return `${fmt(w[0])} × ${fmt(w[1])} × ${fmt(w[2])} mm · ${s.wariant === 'TPU' ? 'TPU 95A' : 'PETG'} · ${tr('1 część', '1 part')}`; },
   },
   ipod: {
-    kod: '02', skrot: 'ipod', nazwa: 'iPod z Apple Watcha',
-    opis: 'Obudowa w proporcjach iPoda classic. Zegarek jest ekranem, koronką kręcisz pokrętłem z boku, a ładowarka przyczepia się przez okno w klapce.',
+    kod: '02', skrot: 'ipod', nazwa: tr('iPod z Apple Watcha', 'Apple Watch iPod'),
+    opis: tr('Obudowa w proporcjach iPoda classic. Zegarek jest ekranem, koronką kręcisz pokrętłem z boku, a ładowarka przyczepia się przez okno w klapce.',
+             'A case with the proportions of the iPod classic. The watch is the screen, a knob on the side turns its crown, and the charger attaches through a window in the back cover.'),
     cel: [0, -28, 5.5], podloga: -75,
     kamery: { iso: [172, 62, 270], przod: [0, -28, 390], tyl: [0, -28, -380], bok: [390, -28, 5.5], tyl34: [-172, 52, -270] },
     czesci: {
@@ -143,24 +163,27 @@ const KONFIG = {
     spec(r) {
       const k = r.kontrola, w = k['wymiary obudowy [mm]'];
       return [
-        ['wymiary', `${fmt(w[0])} × ${fmt(w[1])} × ${fmt(w[2])} mm`],
-        ['części', '5 + przedłużka koronki z TPU'],
-        ['plastik', '≈ 40–45 g przy 15–20 % wypełnienia'],
-        ['ładowanie', 'okno Ø 33 mm w klapce'],
-        ['koronka', 'pokrętło z boku · obrót i wciśnięcie'],
-        ['montaż', '4 × wkręt M2×6'],
-        ['kontrola', `0 kolizji · luz do ładowarki ${fmt(k['odstep ladowarka-klapka [mm]'])} mm`],
+        [tr('wymiary', 'size'), `${fmt(w[0])} × ${fmt(w[1])} × ${fmt(w[2])} mm`],
+        [tr('części', 'parts'), tr('5 + przedłużka koronki z TPU', '5 + TPU crown extender')],
+        [tr('plastik', 'plastic'), tr('≈ 40–45 g przy 15–20 % wypełnienia', '≈ 40–45 g at 15–20% infill')],
+        [tr('ładowanie', 'charging'), tr('okno Ø 33 mm w klapce', 'Ø 33 mm window in the cover')],
+        [tr('koronka', 'crown'), tr('pokrętło z boku · obrót i wciśnięcie', 'side knob · turns and presses')],
+        [tr('montaż', 'assembly'), tr('4 × wkręt M2×6', '4 × M2×6 screw')],
+        [tr('kontrola', 'check'), `${tr('0 kolizji · luz do ładowarki', '0 collisions · charger gap')} ${fmt(k['odstep ladowarka-klapka [mm]'])} mm`],
       ];
     },
-    linia(r) { const w = r.kontrola['wymiary obudowy [mm]']; return `${fmt(w[0])} × ${fmt(w[1])} × ${fmt(w[2])} mm · PLA + TPU · 6 części`; },
+    linia(r) { const w = r.kontrola['wymiary obudowy [mm]']; return `${fmt(w[0])} × ${fmt(w[1])} × ${fmt(w[2])} mm · PLA + TPU · ${tr('6 części', '6 parts')}`; },
   },
 };
-const NAZWY = { zegarek: 'zegarek', ladowarka: 'ładowarka', klapka: 'klapka', rozloz: 'rozłóż', przekroj: 'przekrój', wymiary: 'wymiary' };
-const KAMERY = { iso: '3/4', przod: 'przód', tyl: 'tył', bok: 'bok' };
+const NAZWY = {
+  zegarek: tr('zegarek', 'watch'), ladowarka: tr('ładowarka', 'charger'), klapka: tr('klapka', 'cover'),
+  rozloz: tr('rozłóż', 'take apart'), przekroj: tr('przekrój', 'cut'), wymiary: tr('wymiary', 'dimensions'),
+};
+const KAMERY = { iso: '3/4', przod: tr('przód', 'front'), tyl: tr('tył', 'back'), bok: tr('bok', 'side') };
 
 const blad = msg => { const b = document.getElementById('blad'); b.textContent = msg; b.style.display = 'flex'; };
-if (!window.THREE || !THREE.OrbitControls || !THREE.STLLoader) blad('Nie udało się wczytać three.js z CDN — sprawdź połączenie z internetem.');
-else if (!window.MODELE) blad('Brak danych modeli (docs/dane_*.js) — uruchom generatory.');
+if (!window.THREE || !THREE.OrbitControls || !THREE.STLLoader) blad(tr('Nie udało się wczytać three.js z CDN — sprawdź połączenie z internetem.', 'three.js did not load from the CDN. Check your internet connection.'));
+else if (!window.MODELE) blad(tr('Brak danych modeli (docs/dane_*.js) — uruchom generatory.', 'The model data (docs/dane_*.js) is missing. Run the generators.'));
 else start();
 
 function start() {
@@ -233,13 +256,13 @@ function start() {
       `<div class="kod">${k.kod} / ${k.skrot}</div><h1>${k.nazwa}</h1><p>${k.opis}</p>` +
       `<dl>${k.spec(r, stan).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` +
       `<div class="linki"><a class="btn" target="_blank" rel="noopener" href="${REPO}/tree/main/${stan.model}">readme ↗</a>` +
-      `<a class="btn" target="_blank" rel="noopener" href="${REPO}/tree/main/${stan.model}/stl">pliki stl ↗</a></div>`;
+      `<a class="btn" target="_blank" rel="noopener" href="${REPO}/tree/main/${stan.model}/stl">${tr('pliki stl', 'stl files')} ↗</a></div>`;
     document.getElementById('etykieta').innerHTML =
       `<div class="kod">${k.kod} / ${k.skrot}</div><div class="nazwa">${k.nazwa}</div><div class="spec">${k.linia(r, stan)}</div>`;
     const p = document.getElementById('przelaczniki');
     p.innerHTML = '';
     for (const nazwa of k.przelaczniki) {
-      if (nazwa === 'wariant') { przycisk(p, 'wariant · ' + stan.wariant, () => { stan.wariant = stan.wariant === 'TPU' ? 'PETG' : 'TPU'; odswiez(); }); continue; }
+      if (nazwa === 'wariant') { przycisk(p, tr('wariant · ', 'variant · ') + stan.wariant, () => { stan.wariant = stan.wariant === 'TPU' ? 'PETG' : 'TPU'; odswiez(); }); continue; }
       przycisk(p, NAZWY[nazwa], () => {
         stan[nazwa] = !stan[nazwa];
         if (nazwa === 'przekroj' && stan.przekroj) { stan.rozloz = false; ustawKamere('bok'); }
